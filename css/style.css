@@ -1,39 +1,42 @@
 /* mobile first */
 :root {
-  --text: #1b2a1f;
-  --text-muted: #4a5c4d;
-  --text-soft: #5d6e60;
-  --bg-light: #edf3e8;
-  --dark: #0f1a12;
+  /* IronFit palette: deep forest green, fresh lime and soft sage */
+  --text: #203126;
+  --text-muted: #526457;
+  --text-soft: #718174;
+  --bg-light: #eef4e9;
+  --dark: #11251a;
   --white: #ffffff;
   --surface: #ffffff;
-  --page-bg: #ffffff;
-  --accent: #7ccf5a;
-  --accent-hover: #94dc76;
-  --accent-dark: #2f7a2a;
-  --border: #d3dfcb;
-  --error: #c62828;
-  --hero-bg: #14241a;
-  --hero-text: #d3e0d6;
-  --plan-bg: #14231a;
-  --plan-border: #35503c;
-  --plan-popular: #1f4a2a;
-  --footer-text: #b5c4b8;
+  --page-bg: #f8faf6;
+  --accent: #82d65c;
+  --accent-hover: #96e171;
+  --accent-dark: #367b35;
+  --border: #d9e5d4;
+  --error: #c43d3d;
+  --hero-bg: #11251a;
+  --hero-text: #e0e9df;
+  --plan-bg: #172b20;
+  --plan-border: #3b5943;
+  --plan-popular: #244d30;
+  --footer-text: #c0cec1;
 }
 
 /* Dark theme: JavaScript (common.js) toggles the "dark" class on <body> */
 body.dark {
   color-scheme: dark;
-  --text: #e6efe7;
-  --text-muted: #b5c4b8;
-  --text-soft: #a3b5a6;
-  --bg-light: #17261c;
-  --dark: #070e09;
-  --surface: #1c2e22;
-  --page-bg: #0f1a12;
-  --accent-dark: #7ccf5a;
-  --border: #2d4434;
-  --error: #ff8a80;
+  --text: #e8f0e8;
+  --text-muted: #bfcebf;
+  --text-soft: #a5b7a7;
+  --bg-light: #1c2d21;
+  --dark: #0b1710;
+  --surface: #19291f;
+  --page-bg: #101c14;
+  --accent: #8bd968;
+  --accent-hover: #a0e47e;
+  --accent-dark: #8bd968;
+  --border: #344b39;
+  --error: #ff8b82;
 }
 
 * {
