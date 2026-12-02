@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Strength Basics",
+    "category": "strength",
+    "level": "Beginner",
+    "duration": 60,
+    "price": 3500,
+    "image": "img/img01.jpg",
+    "description": "Learn the main barbell and dumbbell lifts with safe technique."
+  },
+  {
+    "id": 2,
+    "name": "Powerlifting Technique",
+    "category": "strength",
+    "level": "Intermediate",
+    "duration": 75,
+    "price": 5000,
+    "image": "img/img02.jpg",
+    "description": "Squat, bench and deadlift coaching with a focus on progress."
+  },
+  {
+    "id": 3,
+    "name": "Barbell Club",
+    "category": "strength",
+    "level": "Advanced",
+    "duration": 60,
+    "price": 4500,
+    "image": "img/img03.jpg",
+    "description": "Heavy compound lifts in a small group with a coach on the floor."
+  },
+  {
+    "id": 4,
+    "name": "Cycle Ride",
+    "category": "cardio",
+    "level": "All levels",
+    "duration": 45,
+    "price": 3000,
+    "image": "img/img04.jpg",
+    "description": "Music, rhythm and a steady ride on the studio bikes."
+  },
+  {
+    "id": 5,
+    "name": "Morning Cardio Burn",
+    "category": "cardio",
+    "level": "Beginner",
+    "duration": 40,
+    "price": 2500,
+    "image": "img/img05.jpg",
+    "description": "An easy start to the day: bikes, treadmills and light intervals."
+  },
+  {
+    "id": 6,
+    "name": "HIIT Intervals",
+    "category": "cardio",
+    "level": "Advanced",
+    "duration": 45,
+    "price": 3500,
+    "image": "img/img06.jpg",
+    "description": "Short hard efforts and short rests to push your endurance."
+  },
+  {
+    "id": 7,
+    "name": "Functional Circuit",
+    "category": "functional",
+    "level": "Intermediate",
+    "duration": 50,
+    "price": 3200,
+    "image": "img/img07.jpg",
+    "description": "Ropes, sleds and kettlebells in a fast full-body circuit."
+  },
+  {
+    "id": 8,
+    "name": "Core and Coordination",
+    "category": "functional",
+    "level": "Beginner",
+    "duration": 45,
+    "price": 2800,
+    "image": "img/img08.jpg",
+    "description": "Balance, core strength and movement quality for everyday life."
+  },
+  {
+    "id": 9,
+    "name": "Mobility Flow",
+    "category": "mobility",
+    "level": "All levels",
+    "duration": 40,
+    "price": 2200,
+    "image": "img/img09.jpg",
+    "description": "Slow flowing movements to open hips, shoulders and spine."
+  },
+  {
+    "id": 10,
+    "name": "Stretch and Recovery",
+    "category": "mobility",
+    "level": "All levels",
+    "duration": 30,
+    "price": 2000,
+    "image": "img/img010.jpg",
+    "description": "Stretching and breathing to recover after hard training days."
+  }
+]

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronFit — Home</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2314241a%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 font-weight=%27bold%27 font-family=%27Arial%27 text-anchor=%27middle%27 fill=%27%237ccf5a%27%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">IRON<span>FIT</span></a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="trainers.html" class="nav-link">Trainers</a></li>
+          <li><a href="prices.html" class="nav-link">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <a href="tel:+77000000000" class="header-phone">+7 (700) 000-00-00</a>
+        <span class="fav-badge" title="Favourite classes">♥ <span id="fav-count">0</span></span>
+        <button type="button" class="theme-button" id="theme-button" aria-label="Switch theme" aria-pressed="false">☾</button>
+        <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 class="hero-title">Train<br><span class="accent">your way.</span></h1>
+          <p class="hero-subtitle">A modern training space for strength, fitness and functional workouts.</p>
+          <a href="prices.html" class="button">View memberships</a>
+        </div>
+        <div class="hero-image">
+          <img src="img/img1.jpg" alt="Gym interior">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <p class="label">Our space</p>
+        <h2 class="section-title">Training zones</h2>
+
+        <div class="cards">
+          <article class="card">
+            <img src="img/img2.jpg" alt="Free weights" class="card-img">
+            <div class="card-body">
+              <h3 class="card-title">Free weights</h3>
+              <p class="card-text">Racks, barbells and dumbbells for strength training without waiting in line.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/img3.jpg" alt="Cardio zone" class="card-img">
+            <div class="card-body">
+              <h3 class="card-title">Cardio zone</h3>
+              <p class="card-text">Treadmills and bikes in a separate area, so the main floor stays calm.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="img/img4.jpg" alt="Functional area" class="card-img">
+            <div class="card-body">
+              <h3 class="card-title">Functional area</h3>
+              <p class="card-text">Open space for mobility, coordination and group workouts.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about">
+        <div class="about-text">
+          <p class="label">The gym</p>
+          <h2 class="section-title">Built for people who actually want to train</h2>
+          <p class="about-desc">IronFit combines a focused atmosphere with practical equipment. Come for a quick workout, stay for a structured program, or work one-to-one with a coach.</p>
+          <a href="trainers.html" class="button">Find your coach</a>
+        </div>
+        <div class="numbers">
+          <div class="number">
+            <p class="number-value">10+</p>
+            <p>years of experience</p>
+          </div>
+          <div class="number">
+            <p class="number-value">1,500</p>
+            <p>active members</p>
+          </div>
+          <div class="number">
+            <p class="number-value">15</p>
+            <p>professional coaches</p>
+          </div>
+          <div class="number">
+            <p class="number-value">24/7</p>
+            <p>access every day</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- R3: the cards below are created by js/index.js from data/items.json (loaded with fetch) -->
+    <section class="section section-light" id="classes">
+      <div class="container">
+        <p class="label">Group classes</p>
+        <h2 class="section-title">Find your class</h2>
+
+        <div class="toolbar">
+          <input type="search" id="class-search" class="search-input" placeholder="Search classes by name…" aria-label="Search classes">
+          <select id="class-sort" class="sort-select" aria-label="Sort classes">
+            <option value="default">Sort: default</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </div>
+
+        <div class="filters" id="class-filters">
+          <button type="button" class="filter-button active" data-category="all">All</button>
+          <button type="button" class="filter-button" data-category="strength">Strength</button>
+          <button type="button" class="filter-button" data-category="cardio">Cardio</button>
+          <button type="button" class="filter-button" data-category="functional">Functional</button>
+          <button type="button" class="filter-button" data-category="mobility">Mobility</button>
+        </div>
+
+        <p class="empty-message" id="class-loading" role="status">Loading classes…</p>
+        <p class="empty-message" id="class-error" role="alert" hidden>Could not load the classes. Please try again later.</p>
+        <div class="class-grid" id="class-grid"></div>
+        <p class="empty-message" id="class-empty" hidden>Nothing found. Try another word or category.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <p class="logo">IRON<span>FIT</span></p>
+          <p>Training space for strength, fitness and functional movement.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="trainers.html">Trainers</a>
+          <a href="prices.html">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Contact</h4>
+          <p>15 Sportivnaya Street</p>
+          <a href="tel:+77000000000">+7 (700) 000-00-00</a>
+          <a href="mailto:info@ironfit.com">info@ironfit.com</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Social media</h4>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 IronFit. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
