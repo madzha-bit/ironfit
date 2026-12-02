@@ -1,42 +1,42 @@
-/* mobile first */
+/* Mobile first */
 :root {
-  /* IronFit palette: deep forest green, fresh lime and soft sage */
-  --text: #203126;
-  --text-muted: #526457;
-  --text-soft: #718174;
-  --bg-light: #eef4e9;
-  --dark: #11251a;
-  --white: #ffffff;
-  --surface: #ffffff;
-  --page-bg: #f8faf6;
-  --accent: #82d65c;
-  --accent-hover: #96e171;
-  --accent-dark: #367b35;
-  --border: #d9e5d4;
-  --error: #c43d3d;
-  --hero-bg: #11251a;
-  --hero-text: #e0e9df;
-  --plan-bg: #172b20;
-  --plan-border: #3b5943;
-  --plan-popular: #244d30;
-  --footer-text: #c0cec1;
+  /* Colors */
+  --text: #302f25;
+  --text-muted: #625f4e;
+  --text-soft: #7a7664;
+  --bg-light: #f0eee1;
+  --dark: #20251a;
+  --white: #fffdf6;
+  --surface: #fffdf7;
+  --page-bg: #faf8ef;
+  --accent: #a4cf68;
+  --accent-hover: #b5d982;
+  --accent-dark: #557b37;
+  --border: #dedbc8;
+  --error: #bd4940;
+  --hero-bg: #19271d;
+  --hero-text: #e8e6d8;
+  --plan-bg: #202b20;
+  --plan-border: #536044;
+  --plan-popular: #354b2d;
+  --footer-text: #c9c7b7;
 }
 
-/* Dark theme: JavaScript (common.js) toggles the "dark" class on <body> */
+/* Dark theme */
 body.dark {
   color-scheme: dark;
-  --text: #e8f0e8;
-  --text-muted: #bfcebf;
-  --text-soft: #a5b7a7;
-  --bg-light: #1c2d21;
-  --dark: #0b1710;
-  --surface: #19291f;
-  --page-bg: #101c14;
-  --accent: #8bd968;
-  --accent-hover: #a0e47e;
-  --accent-dark: #8bd968;
-  --border: #344b39;
-  --error: #ff8b82;
+  --text: #eeeadd;
+  --text-muted: #c8c4b2;
+  --text-soft: #aaa692;
+  --bg-light: #292d22;
+  --dark: #111810;
+  --surface: #22291f;
+  --page-bg: #171e17;
+  --accent: #afd47a;
+  --accent-hover: #c0df91;
+  --accent-dark: #afd47a;
+  --border: #454a38;
+  --error: #ff9388;
 }
 
 * {
@@ -86,7 +86,7 @@ ul {
   padding: 56px 0;
 }
 
-/* anchors (#booking, #classes) stop below the sticky header */
+/* Anchor offset */
 .section[id] {
   scroll-margin-top: 64px;
 }
@@ -147,7 +147,7 @@ ul {
   background-color: var(--accent-hover);
 }
 
-/* ---------- header ---------- */
+/* Header */
 .header {
   position: sticky;
   top: 0;
@@ -258,7 +258,7 @@ ul {
   border-bottom: 1px solid var(--border);
 }
 
-/* R1: JavaScript toggles the "open" class */
+/* Burger menu */
 .nav.open {
   display: block;
 }
@@ -289,7 +289,7 @@ ul {
   color: var(--accent-dark);
 }
 
-/* ---------- hero ---------- */
+/* Hero */
 .hero {
   padding: 40px 0;
   background-color: var(--hero-bg);
@@ -407,7 +407,7 @@ ul {
   font-weight: 700;
 }
 
-/* ---------- table ---------- */
+/* Table */
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -433,7 +433,7 @@ ul {
   color: var(--white);
 }
 
-/* ---------- plans ---------- */
+/* Plans */
 .plan {
   display: flex;
   flex-direction: column;
@@ -468,7 +468,7 @@ ul {
   color: var(--accent);
 }
 
-/* ---------- FAQ ---------- */
+/* FAQ */
 .faq {
   max-width: 760px;
   margin: 0 auto;
@@ -491,7 +491,7 @@ ul {
   padding-left: 20px;
 }
 
-/* ---------- R3: classes (cards from data) ---------- */
+/* Classes */
 .toolbar {
   display: flex;
   flex-direction: column;
@@ -630,7 +630,7 @@ ul {
   color: var(--text-soft);
 }
 
-/* ---------- R4: booking form ---------- */
+/* Booking form */
 .form {
   max-width: 560px;
 }
@@ -670,7 +670,7 @@ ul {
   border-radius: 4px;
 }
 
-/* ---------- footer ---------- */
+/* Footer */
 .footer {
   padding: 48px 0 24px;
   background-color: var(--dark);
@@ -701,7 +701,7 @@ ul {
 }
 
 
-/* tablet */
+/* Tablet: 768px+ */
 @media (min-width: 768px) {
   .section {
     padding: 72px 0;
@@ -818,7 +818,7 @@ ul {
   }
 }
 
-/* tablet only: the third zone card is centered under the first two */
+/* Tablet: center third card */
 @media (min-width: 768px) and (max-width: 1024px) {
   .card:nth-child(3) {
     flex: 0 0 100%;
@@ -828,7 +828,7 @@ ul {
 }
 
 
-/* desktop */
+/* Desktop: 1025px+ */
 @media (min-width: 1025px) {
   .section {
     padding: 96px 0;
