@@ -22,12 +22,21 @@ const themeButton = document.querySelector("#theme-button");
 function applyTheme(theme) {
   const isDark = theme === "dark";
   document.body.classList.toggle("dark", isDark);
-  themeButton.textContent = isDark ? "☀" : "☾";
+  if (isDark) {
+    themeButton.textContent = "☀";
+  } else {
+    themeButton.textContent = "☾";
+  }
   themeButton.setAttribute("aria-pressed", isDark);
 }
 
 themeButton.addEventListener("click", () => {
-  const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+  let newTheme;
+  if (document.body.classList.contains("dark")) {
+    newTheme = "light";
+  } else {
+    newTheme = "dark";
+  }
   applyTheme(newTheme);
   localStorage.setItem(THEME_KEY, newTheme);
 });
