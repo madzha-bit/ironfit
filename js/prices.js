@@ -1,13 +1,3 @@
-// ============================================================
-// prices.js — features of the pricing page (week 11: forms and validation)
-// R4 Form validation
-//
-// The rules are written in the HTML (required, minlength, type, pattern, min) and the
-// form has "novalidate": the browser still checks the rules, but this file shows the
-// messages next to the fields. A field is checked when the visitor leaves it (blur),
-// then again on every "input" while its error is shown. Submit checks everything.
-// ============================================================
-
 const bookingForm = document.querySelector("#booking-form");
 const formSuccess = document.querySelector("#form-success");
 const nameInput = document.querySelector("#name");
@@ -28,7 +18,11 @@ dateInput.min = getTodayString();
 // A rule that HTML cannot express: spaces only must count as empty.
 function checkCustomRules() {
   const hasOnlySpaces = nameInput.value !== "" && nameInput.value.trim() === "";
-  nameInput.setCustomValidity(hasOnlySpaces ? "Please enter your name." : "");
+  if (hasOnlySpaces) {
+    nameInput.setCustomValidity("Please enter your name.");
+  } else {
+    nameInput.setCustomValidity("");
+  }
 }
 
 // Turn the validity of one field into a friendly sentence ("" means the field is correct).
