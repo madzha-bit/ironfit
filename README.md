@@ -1,16 +1,25 @@
 # IronFit
 
-IronFit is a gym website where visitors can compare group classes, save favourites, view trainer profiles and request a membership. The public pages use HTML, CSS and plain JavaScript. Node.js and Express serve the pages and connect them to PostgreSQL. Staff can review requests and add or delete classes at `/admin.html`.
+IronFit is a gym website where visitors can compare group classes, save favourites, view trainer profiles and request a membership. The public pages use HTML, CSS and plain JavaScript. Node.js and Express serve the pages and connect them to PostgreSQL. Staff can review requests and add or delete classes at `/admin.html`, which is not linked in the public menu.
 
 ## Team and responsibilities
 
-The team labels and responsibilities below follow the Midterm 2 project.
+| Team member | Responsibilities | Main files |
+| --- | --- | --- |
+| Turarbek Yernur | Server and database: Express routes, status codes, input checks, error handling with `console.error`, PostgreSQL tables, `schema.sql`, `seed.sql`, `.env` settings. Mobile menu and favourite classes from Midterm 2. | `server.js`, `database/schema.sql`, `database/seed.sql`, `.env.example`, `public/js/common.js` |
+| Zharylkassyn Madina | Group class cards loaded with `fetch` (loading and error states, search, filtering, sorting). Admin page: list of requests, add and delete a class. Trainers page. | `public/js/index.js`, `public/js/admin.js`, `public/admin.html`, `public/trainers.html`, `public/js/trainers.js` |
+| Matov Emir | Membership form (browser check, POST with JSON, success and error messages). Light and dark themes, styles and design update. Fixes table, README, slides, GitHub repository. | `public/prices.html`, `public/js/prices.js`, `public/css/style.css`, `README.md`, `docs/presentation.pdf` |
 
-| Team member | Responsibilities |
+Every member makes commits for their own part and can explain their own code at the defense.
+
+### Defense roles
+
+| Part of the pitch | Who speaks |
 | --- | --- |
-| Member 1 | Mobile menu, favourite classes and the saved count on each page |
-| Member 2 | Group class cards, loading and error states, search, filtering and sorting |
-| Member 3 | Light and dark themes, membership form and field validation |
+| The idea of the website and the team | [Name 1] |
+| Live demo: cards from the database, admin page, adding and deleting a class | [Name 2] |
+| Live demo: the membership form with a wrong and a correct submission, themes and phone view | [Name 3] |
+| Conclusion and questions | all members |
 
 ## Fixes
 
@@ -20,6 +29,7 @@ The team labels and responsibilities below follow the Midterm 2 project.
 | The third training zone broke the desktop row. | Limited its centering rule to tablet widths. | `public/css/style.css` |
 | The mobile menu used a checkbox. | Replaced it with a button that toggles the menu and closes it on link selection. | `public/*.html`, `public/js/common.js` |
 | “Choose plan” opened an email app. | Changed the links to the booking form on the Pricing page. | `public/prices.html` |
+| The trainer window was filled with `innerHTML`. | Copy the trainer block with `cloneNode` and insert it with `replaceChildren`. | `public/js/trainers.js` |
 
 ## How to run locally
 
@@ -36,7 +46,7 @@ The team labels and responsibilities below follow the Midterm 2 project.
    ```
 
 4. Copy `.env.example` to `.env` in the project folder. On Windows use `copy .env.example .env` in CMD or `Copy-Item .env.example .env` in PowerShell. On macOS or Linux use `cp .env.example .env`. Set `PGPASSWORD` to your PostgreSQL password. Adjust `PGUSER`, `PGHOST`, `PGPORT` and `PGDATABASE` if your settings differ. Keep `.env` private.
-5. Run `npm start`. Keep the terminal open. Visit [IronFit](http://localhost:3000) and [Admin](http://localhost:3000/admin.html). The admin page has no login and is intended for the local demonstration only.
+5. Run `npm start`. Keep the terminal open. Visit [IronFit](http://localhost:3000) and [Admin](http://localhost:3000/admin.html). The admin page has no login and is intended for the local demonstration only. Open the site through this address, not through Live Server, because the class cards are loaded from the Node.js server.
 6. For later runs, start PostgreSQL and run `npm start`. Stop the Node.js server with Ctrl+C. The database keeps the classes and requests.
 
 ## API
@@ -65,3 +75,27 @@ All fields are required. The booking form sends the first visit as `date`. The s
 Open [Group classes](http://localhost:3000/#classes) and try the search and category filters. Submit the [membership form](http://localhost:3000/prices.html#booking) first with missing fields, then with valid details. Refresh the admin page to see the request. Add a class using one of the original photos and refresh the home page. Restart the server and check both records before deleting the new class on the admin page.
 
 The five slides for the defense are in [docs/presentation.pdf](docs/presentation.pdf).
+
+## Design update
+
+The site has a gym style: a full-width hero photo, a dark header and footer, bold Montserrat headings, Inter body text, card hover effects and a call-to-action band. The lime accent colour, the light and dark themes and the page structure are the same as in Midterm 2. The Trainers page has a "How we work with you" section under the session times table.
+
+## Optional: put the site online (Render only)
+
+The site and the database both run on Render. A free Render database expires 30 days after it is created.
+
+1. On Render click **New → Postgres**. Set a name, the database name `ironfit` and a region. Choose the free plan and click **Create database**. Wait until the status is **Available**.
+2. Open the database **Info** page. Copy the **External Database URL** and add `?sslmode=require` at the end if it is not there. Also note the **Hostname** (internal), **Port**, **Database**, **Username** and **Password**.
+3. From the project folder on your computer load the tables into this database:
+
+   ```sh
+   psql "EXTERNAL_URL?sslmode=require" -f database/schema.sql
+   psql "EXTERNAL_URL?sslmode=require" -f database/seed.sql
+   ```
+
+   In pgAdmin you can instead register a server with the external host, port, database, username and password, set SSL mode to `require`, and run both files in the Query Tool.
+4. On Render click **New → Web Service** and choose this GitHub repository. Use the same region as the database. Build command: `npm install`. Start command: `npm start`. Free plan.
+5. In the web service open **Environment** and add `PGHOST` (the internal hostname of the database), `PGPORT=5432`, `PGDATABASE`, `PGUSER` and `PGPASSWORD` from the database Info page. The password is only here, never in the repository.
+6. Open the address Render gives (`https://....onrender.com`). A free web service sleeps after 15 minutes, so the first load can take about a minute. The admin page is `/admin.html`.
+
+Online address: [add the link here after deployment]
