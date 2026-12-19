@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronFit — Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2314241a%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 font-weight=%27bold%27 font-family=%27Arial%27 text-anchor=%27middle%27 fill=%27%237ccf5a%27%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">IRON<span>FIT</span></a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="trainers.html" class="nav-link">Trainers</a></li>
+          <li><a href="prices.html" class="nav-link">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <a href="tel:+77777777767" class="header-phone">+7 (777) 777-77-67</a>
+        <span class="fav-badge" title="Favourite classes">♥ <span id="fav-count">0</span></span>
+        <button type="button" class="theme-button" id="theme-button" aria-label="Switch theme" aria-pressed="false">☾</button>
+        <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <p class="label">Admin</p>
+        <h1 class="section-title">Membership requests</h1>
+        <p id="booking-status" role="status">Loading requests…</p>
+        <div class="table-wrap" id="booking-table" hidden>
+          <table class="table" aria-label="Membership requests">
+            <thead>
+              <tr><th>Full name</th><th>Email</th><th>Membership plan</th><th>First visit</th></tr>
+            </thead>
+            <tbody id="bookings"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="section section-light">
+      <div class="container admin-columns">
+        <section>
+          <h2 class="section-title">Add a class</h2>
+          <form class="form" id="class-form">
+            <div class="form-field">
+              <label class="form-label" for="class-name">Class name</label>
+              <input class="form-input" id="class-name" name="name" required minlength="2" maxlength="100">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="category">Category</label>
+              <select class="form-input" id="category" name="category" required>
+                <option value="strength">Strength</option>
+                <option value="cardio">Cardio</option>
+                <option value="functional">Functional</option>
+                <option value="mobility">Mobility</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="level">Level</label>
+              <select class="form-input" id="level" name="level" required>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+                <option>All levels</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="duration">Duration (minutes)</label>
+              <input class="form-input" id="duration" type="number" name="duration" min="1" max="2147483647" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="price">Price (₸)</label>
+              <input class="form-input" id="price" type="number" name="price" min="1" max="2147483647" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="image">Class photo</label>
+              <select class="form-input" id="image" name="image" required>
+                <option value="img/img01.jpg">Strength Basics</option>
+                <option value="img/img02.jpg">Powerlifting Technique</option>
+                <option value="img/img03.jpg">Barbell Club</option>
+                <option value="img/img04.jpg">Cycle Ride</option>
+                <option value="img/img05.jpg">Morning Cardio Burn</option>
+                <option value="img/img06.jpg">HIIT Intervals</option>
+                <option value="img/img07.jpg">Functional Circuit</option>
+                <option value="img/img08.jpg">Core and Coordination</option>
+                <option value="img/img09.jpg">Mobility Flow</option>
+                <option value="img/img010.jpg">Stretch and Recovery</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="description">Description</label>
+              <textarea class="form-input" id="description" name="description" rows="3" maxlength="500" required></textarea>
+            </div>
+            <button class="button" type="submit">Add class</button>
+            <p id="add-status" role="status"></p>
+          </form>
+        </section>
+
+        <section>
+          <h2 class="section-title">Group classes</h2>
+          <p id="class-status" role="status">Loading classes…</p>
+          <ul id="class-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <p class="logo">IRON<span>FIT</span></p>
+          <p>Training space for strength, fitness and functional movement.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="trainers.html">Trainers</a>
+          <a href="prices.html">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Contact</h4>
+          <p>15 Sportivnaya Street</p>
+          <a href="tel:+77777777767">+7 (777) 777-77-67</a>
+          <a href="mailto:info@ironfit.com">info@ironfit.com</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Social media</h4>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 IronFit. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

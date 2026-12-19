@@ -1,32 +1,67 @@
-# IronFit — Midterm 2
+# IronFit
 
-Gym website (HTML, CSS and plain JavaScript). Same team, topic and website as Midterm 1.
-Live link (GitHub Pages): https://madzha-bit.github.io/ironfit/
+IronFit is a gym website where visitors can compare group classes, save favourites, view trainer profiles and request a membership. The public pages use HTML, CSS and plain JavaScript. Node.js and Express serve the pages and connect them to PostgreSQL. Staff can review requests and add or delete classes at `/admin.html`.
 
-## Midterm 2 features
+## Team and responsibilities
 
-| # | Feature | Owner | Page | File |
-|---|---------|-------|------|------|
-| R1 | Burger menu (opens/closes, closes on link click) | Turarbek Ernur | every page | js/common.js |
-| R2 | Dark / light theme: the `dark` class on `<body>`, saved in localStorage as `"dark"` / `"light"` | Matov Emir | every page | js/common.js |
-| R3 | Group classes: cards from data (10 objects) with search and category filter, "nothing found" message | Zharylkassyn Madina | index.html | data/items.json, js/index.js |
-| Bonus | R3 data loaded with `fetch` and `async/await` from `data/items.json`, with "Loading…" and error messages | Zharylkassyn Madina | index.html | js/index.js |
-| R4 | Booking form validation: rules in HTML + Constraint Validation API, checked on blur / input / submit, messages next to fields, success message, form cleared | Matov Emir | prices.html | js/prices.js |
-| E1 | Sort the cards by price or name, both directions | Zharylkassyn Madina | index.html | js/index.js |
-| E2 | Favourites: button on each card, counter in the header, saved in localStorage | Turarbek Ernur | every page (counter), index.html (buttons) | js/common.js, js/index.js |
+The team labels and responsibilities below follow the Midterm 2 project.
 
-## Structure
+| Team member | Responsibilities |
+| --- | --- |
+| Member 1 | Mobile menu, favourite classes and the saved count on each page |
+| Member 2 | Group class cards, loading and error states, search, filtering and sorting |
+| Member 3 | Light and dark themes, membership form and field validation |
 
-```
-index.html  trainers.html  prices.html
-css/style.css
-js/common.js  js/index.js  js/prices.js
-data/items.json
-img/
-```
+## Fixes
 
-## Notes
+| Feedback (what was wrong) | What we changed | File(s) |
+| --- | --- | --- |
+| A trainer title rule used the invalid property `weight`. | Removed the broken rule. | `public/css/style.css` |
+| The third training zone broke the desktop row. | Limited its centering rule to tablet widths. | `public/css/style.css` |
+| The mobile menu used a checkbox. | Replaced it with a button that toggles the menu and closes it on link selection. | `public/*.html`, `public/js/common.js` |
+| “Choose plan” opened an email app. | Changed the links to the booking form on the Pricing page. | `public/prices.html` |
 
-- Midterm 1 fixes: removed the broken `.card .trainer-title` rule (it had `weight` instead of `width`), and the third zone card is centered only on tablet width, so it does not break the desktop row.
-- The burger menu was a CSS checkbox hack in Midterm 1; it is now a real button controlled by JavaScript.
-- The "Choose plan" buttons now lead to the booking form instead of `mailto:`.
+## How to run locally
+
+1. Install Node.js 22 or newer with npm, and PostgreSQL with pgAdmin or psql. Start the PostgreSQL service. Remember the username and password you chose at installation.
+2. Open a terminal in the IronFit folder containing `package.json`. Run `npm install`.
+3. In pgAdmin, create an empty database named `ironfit`. Open its Query Tool. Open and run `database/schema.sql`, then open and run `database/seed.sql` in the same database. Run these files only when setting up an empty database. The seed inserts the ten original IronFit classes.
+
+   If you use psql instead of pgAdmin, run these commands from the project folder.
+
+   ```sh
+   psql -U postgres -d postgres -c "CREATE DATABASE ironfit"
+   psql -U postgres -d ironfit -f database/schema.sql
+   psql -U postgres -d ironfit -f database/seed.sql
+   ```
+
+4. Copy `.env.example` to `.env` in the project folder. On Windows use `copy .env.example .env` in CMD or `Copy-Item .env.example .env` in PowerShell. On macOS or Linux use `cp .env.example .env`. Set `PGPASSWORD` to your PostgreSQL password. Adjust `PGUSER`, `PGHOST`, `PGPORT` and `PGDATABASE` if your settings differ. Keep `.env` private.
+5. Run `npm start`. Keep the terminal open. Visit [IronFit](http://localhost:3000) and [Admin](http://localhost:3000/admin.html). The admin page has no login and is intended for the local demonstration only.
+6. For later runs, start PostgreSQL and run `npm start`. Stop the Node.js server with Ctrl+C. The database keeps the classes and requests.
+
+## API
+
+Both POST routes expect a JSON object and use the `Content-Type: application/json` header. Invalid form data returns 400 with an `error` message. A database error returns 500 and the server logs the details in the terminal.
+
+| Method | Route | Purpose | Success | Input error |
+| --- | --- | --- | --- | --- |
+| GET | `/api/classes` | List classes in ID order | 200, JSON array | |
+| POST | `/api/classes` | Add a class using name, category, level, duration, price, image and description | 201, new class | 400 |
+| DELETE | `/api/classes/:id` | Delete the class with this ID | 204, empty body | 404 |
+| POST | `/api/bookings` | Save name, email, plan and date from Pricing | 201, new booking ID | 400 |
+| GET | `/api/bookings` | List membership requests, newest first | 200, JSON array | |
+
+## PostgreSQL tables
+
+| Table | Fields |
+| --- | --- |
+| `classes` | `id SERIAL PRIMARY KEY`, `name VARCHAR(100)`, `category VARCHAR(30)`, `level VARCHAR(30)`, `duration INTEGER` in minutes, `price INTEGER` in tenge, `image VARCHAR(100)` for the local photo path, `description TEXT` |
+| `bookings` | `id SERIAL PRIMARY KEY`, `name VARCHAR(100)`, `email VARCHAR(254)`, `plan VARCHAR(20)`, `visit_date DATE`, `created_at TIMESTAMPTZ` |
+
+All fields are required. The booking form sends the first visit as `date`. The server checks the date in Almaty time and stores it in `visit_date`. Visitors request a membership plan independently of individual classes.
+
+## Local demonstration
+
+Open [Group classes](http://localhost:3000/#classes) and try the search and category filters. Submit the [membership form](http://localhost:3000/prices.html#booking) first with missing fields, then with valid details. Refresh the admin page to see the request. Add a class using one of the original photos and refresh the home page. Restart the server and check both records before deleting the new class on the admin page.
+
+The five slides for the defense are in [docs/presentation.pdf](docs/presentation.pdf).
