@@ -12,15 +12,6 @@ IronFit is a gym website where visitors can compare group classes, save favourit
 
 Every member makes commits for their own part and can explain their own code at the defense.
 
-### Defense roles
-
-| Part of the pitch | Who speaks |
-| --- | --- |
-| The idea of the website and the team | [Name 1] |
-| Live demo: cards from the database, admin page, adding and deleting a class | [Name 2] |
-| Live demo: the membership form with a wrong and a correct submission, themes and phone view | [Name 3] |
-| Conclusion and questions | all members |
-
 ## Fixes
 
 | Feedback (what was wrong) | What we changed | File(s) |
