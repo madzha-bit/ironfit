@@ -6,9 +6,13 @@ IronFit is a gym website where visitors can compare group classes, save favourit
 
 | Team member | Responsibilities | Main files |
 | --- | --- | --- |
-| Turarbek Yernur | Server and database: Express routes, status codes, input checks, error handling with `console.error`, PostgreSQL tables, `schema.sql`, `seed.sql`, `.env` settings. Mobile menu and favourite classes from Midterm 2. | `server.js`, `database/schema.sql`, `database/seed.sql`, `.env.example`, `public/js/common.js` |
-| Zharylkassyn Madina | Group class cards loaded with `fetch` (loading and error states, search, filtering, sorting). Admin page: list of requests, add and delete a class. Trainers page. | `public/js/index.js`, `public/js/admin.js`, `public/admin.html`, `public/trainers.html`, `public/js/trainers.js` |
+| Turarbek Yernur | Server and database: Express routes, status codes, input checks, error handling with `console.error`, PostgreSQL tables, `schema.sql`, `seed.sql`, `.env` settings. Mobile menu and favourite classes from Midterm 2. Trainers page | `server.js`, `database/schema.sql`, `database/seed.sql`, `.env.example`, `public/js/common.js` |
+| Zharylkassyn Madina | Group class cards loaded with `fetch` (loading and error states, search, filtering, sorting). Admin page: list of requests, add and delete a class.README, GitHub repository. | `public/js/index.js`, `public/js/admin.js`, `public/admin.html`, `public/trainers.html`, `public/js/trainers.js` |
 | Matov Emir | Membership form (browser check, POST with JSON, success and error messages). Light and dark themes, styles and design update. Fixes table, README, slides, GitHub repository. | `public/prices.html`, `public/js/prices.js`, `public/css/style.css`, `README.md`, `docs/presentation.pdf` |
+
+| Turarbek Yernur | Server and database: Express routes, status codes, input checks, error handling with `console.error`, PostgreSQL tables, `schema.sql`, `seed.sql`, `.env` settings. Mobile menu and favourite classes from Midterm 2. Trainers page. | `server.js`, `database/schema.sql`, `database/seed.sql`, `.env.example`, `public/js/common.js`, `public/trainers.html`, `public/js/trainers.js` |
+| Zharylkassyn Madina | Group class cards loaded with `fetch` (loading and error states, search, filtering, sorting). Admin page: list of requests, add and delete a class. GitHub repository. | `public/js/index.js`, `public/js/admin.js`, `public/admin.html` |
+| Matov Emir | Membership form (browser check, POST with JSON, success and error messages). Light and dark themes, styles and design update. Fixes table, README, slides. | `public/prices.html`, `public/js/prices.js`, `public/css/style.css`, `README.md`, `docs/presentation.pdf` |
 
 Every member makes commits for their own part and can explain their own code at the defense.
 
