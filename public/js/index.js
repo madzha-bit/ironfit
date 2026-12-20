@@ -102,7 +102,7 @@ function updateClasses() {
   renderCards(getVisibleClasses());
 }
 
-//MESSAGE
+//LOAD CLASSES
 async function loadClasses() {
   classLoading.hidden = false;
   classError.hidden = true;
