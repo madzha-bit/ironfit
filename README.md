@@ -6,12 +6,6 @@ IronFit is a gym website where visitors can compare group classes, save favourit
 
 | Team member | Responsibilities | Main files |
 | --- | --- | --- |
-| Turarbek Yernur | Server and database: Express routes, status codes, input checks, error handling with `console.error`, PostgreSQL tables, `schema.sql`, `seed.sql`, `.env` settings. Mobile menu and favourite classes from Midterm 2. Trainers page | `server.js`, `database/schema.sql`, `database/seed.sql`, `.env.example`, `public/js/common.js` |
-| Zharylkassyn Madina | Group class cards loaded with `fetch` (loading and error states, search, filtering, sorting). Admin page: list of requests, add and delete a class.README, GitHub repository. | `public/js/index.js`, `public/js/admin.js`, `public/admin.html`, `public/trainers.html`, `public/js/trainers.js` |
-| Matov Emir | Membership form (browser check, POST with JSON, success and error messages). Light and dark themes, styles and design update. Fixes table, README, slides, GitHub repository. | `public/prices.html`, `public/js/prices.js`, `public/css/style.css`, `README.md`, `docs/presentation.pdf` |
-
-| Team member | Responsibilities | Main files |
-| --- | --- | --- |
 | Turarbek Yernur | Server setup with Express and the classes routes (`GET`, `POST`, `DELETE /api/classes`) with their input checks. The `classes` table, `schema.sql` and `seed.sql` with the ten classes. Error handling with `console.error`. Mobile menu and favourite classes from Midterm 2. Trainers page. | `server.js` (setup and classes routes), `database/schema.sql` (`classes` table), `database/seed.sql`, `public/js/common.js`, `public/trainers.html`, `public/js/trainers.js` |
 | Zharylkassyn Madina | Group class cards loaded with `fetch` (loading and error states, search, filtering, sorting). Admin page: list of requests, add and delete a class. Styles and design update. README and Fixes table. GitHub repository. | `public/js/index.js`, `public/js/admin.js`, `public/admin.html`, `public/css/style.css`, `README.md` |
 | Matov Emir | Membership form (browser check, POST with JSON, success and error messages). The bookings routes (`POST` and `GET /api/bookings`) with server checks that return 400, placeholder queries and the visit date check. The `bookings` table, `.env` and `.env.example` settings. Light and dark theme switch. Slides. | `public/prices.html`, `public/js/prices.js`, `server.js` (bookings routes), `database/schema.sql` (`bookings` table), `.env.example`, `docs/presentation.pdf` |
