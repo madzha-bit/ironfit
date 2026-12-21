@@ -56,7 +56,7 @@ async function deleteClass(item, button) {
   }
 }
 
-
+//CLASSES LIST
 async function loadClasses() {
   try {
     const classes = await request("/api/classes");
