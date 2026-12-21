@@ -1,3 +1,4 @@
+//SETUP
 const express = require("express");
 const path = require("node:path");
 const { Pool } = require("pg");
@@ -31,6 +32,7 @@ function serverError(res, error) {
   res.status(500).json({ error: "Could not complete the request. Please try again later." });
 }
 
+//GET CLASSES
 app.get("/api/classes", async (req, res) => {
   try {
     const result = await db.query("SELECT * FROM classes ORDER BY id");
@@ -40,6 +42,7 @@ app.get("/api/classes", async (req, res) => {
   }
 });
 
+//CREATE CLASS
 app.post("/api/classes", async (req, res) => {
   const { category, level, duration, price, image } = req.body ?? {};
   const name = cleanText(req.body?.name);
@@ -76,6 +79,7 @@ app.post("/api/classes", async (req, res) => {
   }
 });
 
+//DELETE CLASS
 app.delete("/api/classes/:id", async (req, res) => {
   const id = Number(req.params.id);
   if (!positiveInteger(id) || !/^\d+$/.test(req.params.id)) {
@@ -91,6 +95,8 @@ app.delete("/api/classes/:id", async (req, res) => {
     serverError(res, error);
   }
 });
+
+
 
 app.post("/api/bookings", async (req, res) => {
   const name = cleanText(req.body?.name);
