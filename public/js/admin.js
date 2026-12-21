@@ -6,6 +6,7 @@ const classStatus = document.querySelector("#class-status");
 const classForm = document.querySelector("#class-form");
 const addStatus = document.querySelector("#add-status");
 
+//ERROR HANDLING
 async function request(url, options) {
   let response;
   try {
@@ -19,6 +20,7 @@ async function request(url, options) {
   return result;
 }
 
+//MEMBERSHIP REQUESTS
 async function loadBookings() {
   try {
     const bookings = await request("/api/bookings");
@@ -39,6 +41,7 @@ async function loadBookings() {
   }
 }
 
+//DELETE CLASS
 async function deleteClass(item, button) {
   button.disabled = true;
   try {
@@ -52,6 +55,7 @@ async function deleteClass(item, button) {
     button.disabled = false;
   }
 }
+
 
 async function loadClasses() {
   try {
@@ -76,6 +80,7 @@ async function loadClasses() {
   }
 }
 
+//CLASS FORM
 classForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = classForm.querySelector("button");
